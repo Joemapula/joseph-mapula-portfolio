@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Mapula · Product manager &amp; builder</title>
+<meta name="description" content="Joseph Mapula is a Houston product manager and hands-on builder working across people, data, technology, and applied AI.">
+<style>
+  :root {
+    --ink: #20352f;
+    --muted: #4d625a;
+    --paper: #f8f5ed;
+    --white: #fffcf6;
+    --line: #d8dbce;
+    --green: #2c5d4e;
+    --tint: #e8ede3;
+    --rust: #9d4228;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.65 system-ui, "Segoe UI", sans-serif;
+  }
+  a { color: var(--green); text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+  h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; }
+  h2 { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.1; letter-spacing: -.035em; }
+  p + p { margin-top: .9rem; }
+  .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+  .skip { position: fixed; z-index: 10; top: .5rem; left: .5rem; padding: .5rem 1rem; background: var(--white); }
+  .skip:not(:focus) { clip-path: inset(50%); }
+  .eyebrow { color: var(--muted); font-size: .79rem; font-weight: 650; letter-spacing: .095em; text-transform: uppercase; }
+
+  .top { position: sticky; z-index: 5; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .masthead, .masthead ul { display: flex; align-items: center; justify-content: space-between; }
+  .masthead { min-height: 4rem; gap: 1rem; }
+  .masthead ul { gap: clamp(.6rem, 2.5vw, 2rem); list-style: none; padding: 0; }
+  .masthead a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); font-size: .91rem; text-decoration: none; }
+  .masthead a:hover { color: var(--rust); text-decoration: underline; }
+  .masthead .home { gap: .65rem; font-size: 1rem; font-weight: 690; white-space: nowrap; }
+  .home::before { content: ""; width: .55rem; height: .55rem; border: 2px solid var(--rust); border-radius: 50%; }
+
+  .hero { border-bottom: 1px solid var(--line); }
+  .hero-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5vw, 4.75rem); }
+  .hero h1 { max-width: 16ch; font-size: clamp(2.55rem, 4.55vw, 4rem); line-height: 1.03; letter-spacing: -.05em; margin-block: .9rem 1.1rem; text-wrap: wrap; }
+  .hero .lead { max-width: 43ch; font-size: clamp(1.08rem, 1.8vw, 1.33rem); line-height: 1.52; }
+  .hero .intro { max-width: 55ch; margin-top: .9rem; color: var(--muted); }
+  .work-index { padding: 1.1rem 1.35rem .25rem; background: var(--tint); border: 1px solid var(--line); border-radius: .65rem; }
+  .work-index h2 { font: 650 .79rem/1.65 system-ui, "Segoe UI", sans-serif; letter-spacing: .095em; text-transform: uppercase; color: var(--muted); }
+  .work-index ul { list-style: none; padding: 0; }
+  .work-index li + li { border-top: 1px solid #bfcac0; }
+  .work-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; align-items: baseline; padding: .76rem 0; color: var(--ink); text-decoration: none; }
+  .work-link strong { font-size: 1.02rem; font-weight: 690; }
+  .work-link small { grid-column: 1; color: var(--muted); font-size: .91rem; line-height: 1.45; }
+  .work-link .arrow { grid-column: 2; grid-row: 1; color: var(--rust); }
+  .work-link:hover strong { text-decoration: underline; }
+
+  .section { padding-block: clamp(2.5rem, 5vw, 4.75rem); }
+  .section + .section { border-top: 1px solid var(--line); }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .section-head a { font-size: .92rem; }
+  .three, .two { display: grid; gap: 1.1rem; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience { padding-top: clamp(1.75rem, 3vw, 2.75rem); padding-bottom: clamp(2.5rem, 4vw, 3.75rem); }
+  .experience h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .experience h3 { font-size: 1rem; margin-bottom: .3rem; }
+  .experience p { font-size: .95rem; color: var(--muted); }
+  .experience .three > div { border-top: 2px solid #a5b5a5; padding: .8rem .4rem 0 0; }
+
+  .cases { border-top: 1px solid var(--line); }
+  .case { padding: clamp(2.5rem, 5vw, 4.25rem) 0; }
+  .case + .case { border-top: 1px solid var(--line); }
+  .case-header { margin-bottom: 1.35rem; }
+  .case-header .eyebrow { color: var(--rust); }
+  .case h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.08; letter-spacing: -.045em; margin: .4rem 0 .5rem; text-wrap: wrap; }
+  .case .subline { color: var(--muted); font-size: 1.1rem; }
+  .case-body { align-items: start; gap: 1.85rem; }
+  .case h3 { margin-bottom: .4rem; font-size: 1.05rem; }
+  .gallery { margin-top: 1.55rem; }
+  .shot { display: block; border: 1px solid var(--line); border-radius: .45rem; background: #fff; cursor: zoom-in; overflow: hidden; }
+  .shot:hover { border-color: var(--green); }
+  .shot img { display: block; width: 100%; height: auto; }
+  figcaption, .caption { margin-top: .5rem; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+  .caption { margin-top: .9rem; }
+  .note { margin-top: 1.2rem; padding: .85rem 1rem; background: var(--tint); border-left: 3px solid var(--green); border-radius: 0 .35rem .35rem 0; font-size: .95rem; }
+  .loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; gap: 1rem; margin-top: 1.45rem; }
+  .loop li { padding: .7rem .3rem 0 0; border-top: 2px solid #a5b5a5; font-size: .92rem; color: var(--muted); }
+  .loop strong { display: block; margin-bottom: .2rem; color: var(--ink); font-size: .99rem; }
+
+  .approach { margin-top: 1.45rem; }
+  .approach div { padding-top: .85rem; border-top: 1px solid var(--line); }
+  .approach h3 { font-size: 1.08rem; margin-bottom: .25rem; }
+  .approach p { color: var(--muted); }
+  .timeline { display: grid; gap: .9rem; margin-top: 1.35rem; }
+  .timeline > div { display: grid; grid-template-columns: 8rem 1fr; gap: .95rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+  .timeline > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .timeline h3 { font-size: 1.06rem; text-wrap: wrap; }
+  .timeline p { color: var(--muted); }
+  .timeline .when { padding-top: .12rem; font-size: .87rem; }
+  .background-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.7rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .background-extra h3 { font-size: 1.02rem; margin-bottom: .25rem; }
+  .background-extra p { color: var(--muted); }
+  .contact p { margin: .7rem 0 1.15rem; max-width: 58ch; }
+  .contact a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: .4rem 1rem; margin: 0 .5rem .45rem 0; border-radius: .35rem; border: 1px solid var(--green); font-weight: 650; text-decoration: none; }
+  .contact a:first-of-type { background: var(--green); color: #fff; }
+  .contact a:hover { text-decoration: underline; }
+  footer { border-top: 1px solid var(--line); padding-block: 1.05rem 1.6rem; color: var(--muted); font-size: .85rem; }
+
+  .lightbox { max-width: min(95vw, 80rem); max-height: 92vh; border: 0; padding: 0; border-radius: .45rem; background: var(--white); color: var(--ink); }
+  .lightbox::backdrop { background: #14251fe0; }
+  .lightbox .bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .5rem .65rem .5rem .85rem; border-bottom: 1px solid var(--line); background: var(--white); }
+  .lightbox .bar p { margin: 0; font-size: .9rem; }
+  .lightbox .bar form { display: flex; gap: .35rem; flex-shrink: 0; }
+  .lightbox button { min-height: 2.75rem; padding: .3rem .75rem; background: var(--white); color: var(--ink); border: 1px solid var(--green); border-radius: .35rem; font: 600 .92rem system-ui, sans-serif; cursor: pointer; }
+  .lightbox .image-viewport { max-height: 75vh; overflow: auto; }
+  .lightbox .image-viewport:focus-visible { outline: 3px solid var(--rust); outline-offset: -3px; }
+  .lightbox img { display: block; max-width: min(95vw, 80rem); max-height: 75vh; width: auto; height: auto; margin-inline: auto; }
+  .lightbox img.zoomed { max-width: none; max-height: none; }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 2rem); }
+    .masthead .home { font-size: .91rem; }
+    .masthead .home::before { display: none; }
+    .masthead { min-height: 3.45rem; gap: .35rem; }
+    .hero-layout { grid-template-columns: 1fr; padding-block: 1.9rem 1.6rem; gap: 1.4rem; }
+    .hero h1 { margin-block: .65rem .85rem; }
+    .work-index { padding-inline: 1rem; }
+    .background-extra { grid-template-columns: 1fr; gap: .9rem; }
+    .three, .two { grid-template-columns: 1fr; gap: .85rem; }
+    .case-body { gap: 1.25rem; }
+    .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .timeline > div { grid-template-columns: 1fr; gap: .15rem; }
+    .lightbox .bar { gap: .55rem; flex-wrap: wrap; }
+  }
+  @media (max-width: 375px) {
+    .masthead ul { gap: .53rem; }
+    .masthead a { font-size: .83rem; }
+    .masthead .home { font-size: .84rem; }
+    .hero h1 { font-size: clamp(2.2rem, 10.5vw, 2.55rem); }
+    .masthead ul { flex-wrap: wrap; justify-content: flex-end; column-gap: .53rem; row-gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <div class="wrap masthead">
+    <a class="home" href="#top">Joseph Mapula</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#approach">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="hero">
+  <div class="wrap hero-layout">
+    <div>
+      <p class="eyebrow">Product manager &amp; builder · Houston, Texas</p>
+      <h1>I like figuring out how things fit together.</h1>
+      <p class="lead">I work across people, data and technology, from helping government teams adopt new software to building AI tools around the way people already work.</p>
+      <p class="intro">I studied economics and psychology and learned some of my best product lessons working in my family's industrial business. I like getting close enough to a problem to see what's actually hard about it.</p>
+    </div>
+    <nav class="work-index" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <ul>
+        <li><a class="work-link" href="#auto-recon">
+          <strong>Auto_Recon</strong><span class="arrow" aria-hidden="true">↘</span>
+          <small>Help a family business match delivery tickets to supplier bills.</small>
+        </a></li>
+        <li><a class="work-link" href="#resgen">
+          <strong>ResGen</strong><span class="arrow" aria-hidden="true">↘</span>
+          <small>Connect what you've done to work you want to pursue.</small>
+        </a></li>
+        <li><a class="work-link" href="#operating-layer">
+          <strong>Working with AI across projects</strong><span class="arrow" aria-hidden="true">↘</span>
+          <small>Turn problems that recur into better ways of building.</small>
+        </a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<section class="section experience" id="experience" aria-labelledby="experience-title">
+  <div class="section-head">
+    <h2 id="experience-title">Experience in brief</h2>
+    <a href="#background">Full career history ↓</a>
+  </div>
+  <div class="three">
+    <div>
+      <h3>SecurityGate.io</h3>
+      <p>First product manager at an industrial cybersecurity startup. Worked closely with the chief product and technology officer on discovery, roadmap and delivery. Partnered with engineering, sales and marketing on launches, and worked directly with enterprise customers on custom platform needs.</p>
+    </div>
+    <div>
+      <h3>Business Rule Solutions</h3>
+      <p>Mapped data flows for a workforce nonprofit, resolved data issues across teams and documented how the systems fit together.</p>
+    </div>
+    <div>
+      <h3>Booz Allen Hamilton</h3>
+      <p>Helped federal agencies adopt Treasury software through user research, onboarding and training. Made rollout reporting easier to produce.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cases">
+  <article class="case" id="auto-recon" aria-labelledby="auto-recon-title">
+    <header class="case-header">
+      <p class="eyebrow">Auto_Recon · Working prototype</p>
+      <h2 id="auto-recon-title">Matching bills and delivery tickets, one check at a time.</h2>
+      <p class="subline">AI-assisted organization and reconciliation of delivery tickets and supplier bills.</p>
+    </header>
+    <div class="two case-body">
+      <div>
+        <h3>Start with the paperwork</h3>
+        <p>My dad was up late matching supplier bills to delivery tickets, so I read numbers aloud while he marked them off on paper. I wondered how much of that work we could save him. I started with a simple experiment: could ChatGPT read a photo of the paperwork well enough to give us a starting point?</p>
+      </div>
+      <div>
+        <h3>Build the review loop</h3>
+        <p>My dad was cautious about handing over work with so many exceptions. I built the prototype around a review step: AI organizes the scans and suggests readings, while the person who knows the paperwork checks those readings against the originals. In the example below, correcting a weight explains part of a mismatch. The remaining difference stays visible, and the business decides whether the bill is ready to pay.</p>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>What real paperwork revealed.</strong> An early run accounted for all 54 scanned pages and produced 47 draft document records for review. Follow-up checks found ticket numbers the tool had missed. A batch can look complete while still leaving questions for someone to resolve.</p>
+    </div>
+    <div class="three gallery">
+      <figure>
+        <a class="shot" href="assets/autorecon-queue.png"><img src="assets/autorecon-queue.png" width="1440" height="1000" alt="Work queue listing cases that need attention, with the open question for each" loading="lazy"></a>
+        <figcaption>Start with the cases that need attention.</figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/autorecon-mismatch.png"><img src="assets/autorecon-mismatch.png" width="1440" height="1000" alt="The saved reading says 18 tons and the original delivery slip alongside it shows 19" loading="lazy"></a>
+        <figcaption>The original slip shows 19 tons. The saved reading says 18.</figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/autorecon-corrected.png"><img src="assets/autorecon-corrected.png" width="1440" height="1000" alt="The remaining difference drops from 200 dollars to 100 dollars after the reading is corrected" loading="lazy"></a>
+        <figcaption>Correcting the weight brings the difference from $200 to $100. That remaining amount still needs review.</figcaption>
+      </figure>
+    </div>
+    <p class="caption">Practice workspace with invented companies and paperwork. Select a screenshot to enlarge it.</p>
+
+  </article>
+
+  <article class="case" id="resgen" aria-labelledby="resgen-title">
+    <header class="case-header">
+      <p class="eyebrow">ResGen · Personal prototype</p>
+      <h2 id="resgen-title">See how your experience fits a new opportunity.</h2>
+      <p class="subline">Connect your career knowledge to the opportunities that matter to you.</p>
+    </header>
+    <div class="two case-body">
+      <div>
+        <h3>Find the story in your own experience</h3>
+        <p>A career is much richer than a résumé. Different opportunities call for different parts of our experience, and it's surprisingly hard to see how things we've done connect to what other people need. I started with a résumé generator as a way to explore that larger problem.</p>
+        <p>Today, ResGen drafts a tailored résumé from career notes and a job posting. It shows which job requirements the notes support, using quotes checked against the original text. I'm exploring how the same material can help people recognize skills they take for granted and see where else those skills might be useful.</p>
+        <p>In one test, a résumé draft credited one job with a result I’d achieved in a different role. A separate AI review flagged the claim, and I checked my original career notes to confirm the mix-up. Even when a number is real, attaching it to the wrong job misrepresents the work. That’s why I want people to be able to trace a claim back to its source before they send a résumé.</p>
+      </div>
+      <figure>
+        <a class="shot" href="assets/resgen-form.png"><img src="assets/resgen-form.png" width="860" height="818" alt="ResGen form showing an invented career record and sample job posting" loading="lazy"></a>
+        <figcaption>The starting point: your experience and a specific opportunity. Invented sample.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case" id="operating-layer" aria-labelledby="ecosystem-title">
+    <header class="case-header">
+      <p class="eyebrow">AI workflows · In regular personal use</p>
+      <h2 id="ecosystem-title">Make the next project better with what you learn on this one.</h2>
+      <p class="subline">A way to carry decisions, checks and lessons from one AI-assisted project to another.</p>
+    </header>
+    <div class="two case-body">
+      <div>
+        <h3>Make the way we work a thing we can improve</h3>
+        <p>When I picked up a project in a new AI session, I often had to explain decisions I'd already made. I started testing what a new assistant actually needed to pick up the work: which decisions to keep, which files to read and which checks to run before calling it done. Those instructions, handoffs and checks are part of what people call an AI harness: the setup around the model that helps it do useful work.</p>
+      </div>
+      <div>
+        <h3>Turn friction into better ways of working</h3>
+        <p>I tried a written handoff, made it a shared practice and automated saving a session record. When one assistant reached its usage limit during work on this portfolio, another picked it up from the issue and project notes. I use cases like that to see which details the next person or assistant actually needs.</p>
+      </div>
+    </div>
+    <ol class="loop">
+      <li><strong>Notice friction</strong>Context disappeared between sessions.</li>
+      <li><strong>Try a small fix</strong>Close with a written handoff.</li>
+      <li><strong>Make it routine</strong>Share the procedure and automate the log.</li>
+      <li><strong>Improve it in use</strong>When mistakes recur, change the procedure agents actually load.</li>
+    </ol>
+  </article>
+</div>
+
+<section class="section" id="approach" aria-labelledby="approach-title">
+  <h2 id="approach-title">How I work</h2>
+  <div class="two approach">
+    <div><h3>Get curious about the actual problem</h3><p>I like learning how things work from the people closest to them, and connecting perspectives that might otherwise stay separate.</p></div>
+    <div><h3>Explore before committing</h3><p>I like trying ideas in practice, questioning assumptions and seeing whether a simpler approach can do more than we expected.</p></div>
+    <div><h3>Learn through making</h3><p>I move between discovery, building and feedback. What happens when we try something often changes my understanding of the problem itself.</p></div>
+    <div><h3>Help people do more</h3><p>I'm interested in what people can do with the time they get back. A tool should make it easier to check its work, fix what it missed and decide what happens next.</p></div>
+  </div>
+</section>
+
+<section class="section" id="background" aria-labelledby="background-title">
+  <h2 id="background-title">Career history</h2>
+  <div class="timeline">
+    <div>
+      <p class="when">2023–present</p>
+      <div><h3>Independent product projects</h3><p>Building AI products for paperwork review and career applications, and improving the workflows I use to build them.</p></div>
+    </div>
+    <div>
+      <p class="when">2022–2023</p>
+      <div><h3>Consultant (contract) · Business Rule Solutions</h3><p>Provided data consulting for a national workforce nonprofit. I traced how records moved between tools and teams, investigated and fixed issues, and documented those flows so the next person could maintain them.</p></div>
+    </div>
+    <div>
+      <p class="when">2019–2021</p>
+      <div><h3>Product Manager · SecurityGate.io</h3><p>As the first product manager at an industrial cybersecurity startup, I worked alongside the chief product and technology officer on discovery, roadmap and delivery. I helped launch assessment tools, shaped custom work for major energy companies and worked with sales and marketing on demos and releases.</p></div>
+    </div>
+    <div>
+      <p class="when">2018–2019</p>
+      <div><h3>Manager · Family-owned industrial business</h3><p>Worked full-time in my family's industrial business, helping with operations, paperwork, data entry and compliance as well as hands-on work, including operating a street sweeper.</p></div>
+    </div>
+    <div>
+      <p class="when">2015–2018</p>
+      <div><h3>Consultant → Senior Consultant · Booz Allen Hamilton</h3><p>I worked in an associate product management capacity on the U.S. Treasury's OTCnet financial application. I interviewed users, onboarded and trained government teams, used adoption data to focus rollout outreach and streamlined reporting.</p></div>
+    </div>
+  </div>
+  <div class="background-extra">
+    <div><h3>Education</h3><p>Rice University, B.A. in Mathematical Economic Analysis and Psychology. Udacity Data Analyst Nanodegree.</p></div>
+    <div><h3>Community</h3><p>I co-host Lenny's Newsletter meetups in Houston for people who build products or want to learn more about product work. We aim to meet monthly. I also co-founded <em>How to College: First Gen</em>, a podcast for first-generation students.</p></div>
+  </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Let's talk</h2>
+  <p>I'm open to product roles, consulting and collaborations. If you're working through a complex workflow or exploring what AI could help people do, I'd love to hear what you're learning.</p>
+  <a href="https://www.linkedin.com/in/joseph-mapula">LinkedIn</a>
+  <a href="https://github.com/Joemapula">GitHub</a>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">Joseph Mapula · Houston, Texas · Updated December 2026</div></footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot" aria-describedby="lightbox-caption">
+  <div class="bar">
+    <p id="lightbox-caption"></p>
+    <form method="dialog">
+      <button id="lightbox-zoom" type="button" aria-pressed="false">Actual size</button>
+      <button autofocus>Close</button>
+    </form>
+  </div>
+  <div class="image-viewport" tabindex="0" role="region" aria-label="Screenshot">
+    <img id="lightbox-image" alt="">
+  </div>
+</dialog>
+<script>
+  const lightbox = document.getElementById('lightbox');
+  if (typeof lightbox.showModal === 'function') {
+    const image = document.getElementById('lightbox-image');
+    const caption = document.getElementById('lightbox-caption');
+    const zoom = document.getElementById('lightbox-zoom');
+    const viewport = lightbox.querySelector('.image-viewport');
+
+    zoom.addEventListener('click', () => {
+      zoom.setAttribute('aria-pressed', String(image.classList.toggle('zoomed')));
+    });
+
+    document.querySelectorAll('a.shot').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.classList.remove('zoomed');
+        zoom.setAttribute('aria-pressed', 'false');
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+        lightbox.showModal();
+        viewport.scrollTo(0, 0);
+      });
+    });
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
+</script>
+</body>
+</html>
