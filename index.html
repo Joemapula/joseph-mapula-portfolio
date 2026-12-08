@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joseph Mapula · Product manager &amp; builder</title>
+<title>Joseph Mapula · Product manager &amp; AI builder</title>
 <meta name="description" content="Joseph Mapula is a Houston product manager and hands-on builder working across people, data, technology, and applied AI.">
 <style>
   :root {
@@ -90,7 +90,20 @@
   figcaption, .caption { margin-top: .5rem; color: var(--muted); font-size: .88rem; line-height: 1.45; }
   .caption { margin-top: .9rem; }
   .note { margin-top: 1.2rem; padding: .85rem 1rem; background: var(--tint); border-left: 3px solid var(--green); border-radius: 0 .35rem .35rem 0; font-size: .95rem; }
-  .loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; gap: 1rem; margin-top: 1.45rem; }
+  .loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; gap: 1rem; margin-top: .9rem; }
+  .case-body strong, .timeline strong, .experience strong { color: var(--ink); font-weight: 650; }
+  .work-loop { margin-top: 1.6rem; padding: 1.15rem; border: 1px solid var(--line); background: var(--white); border-radius: .65rem; }
+  .work-loop .loop { counter-reset: stage; }
+  .work-loop .loop li { counter-increment: stage; position: relative; }
+  .work-loop .loop li::before { content: "0" counter(stage); display: block; color: var(--rust); font-size: .77rem; font-weight: 700; margin-bottom: .35rem; }
+  .work-loop .loop li:not(:last-child)::after { content: ""; position: absolute; top: .8rem; right: -.65rem; width: .45rem; height: .45rem; border-top: 1.5px solid var(--green); border-right: 1.5px solid var(--green); transform: rotate(45deg); }
+  .loop-foundation { margin-top: 1rem; padding: .8rem 1rem; background: var(--tint); border-radius: .35rem; color: var(--ink); font-size: .92rem; }
+  .loop-foundation strong { display: block; margin-bottom: .2rem; }
+  .career-evidence { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin-top: .65rem; padding: 0; list-style: none; font-size: .86rem; color: var(--muted); }
+  .career-evidence li { border-left: 2px solid #a5b5a5; padding-left: .55rem; }
+  .career-evidence strong { display: block; font-size: 1.03rem; }
+  .timeline h3 + p { margin-top: .25rem; }
+  .timeline .career-evidence { margin-top: .55rem; }
   .loop li { padding: .7rem .3rem 0 0; border-top: 2px solid #a5b5a5; font-size: .92rem; color: var(--muted); }
   .loop strong { display: block; margin-bottom: .2rem; color: var(--ink); font-size: .99rem; }
 
@@ -135,6 +148,8 @@
     .three, .two { grid-template-columns: 1fr; gap: .85rem; }
     .case-body { gap: 1.25rem; }
     .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-loop .loop li::after { display: none; }
+    .work-loop { padding: .9rem; }
     .timeline > div { grid-template-columns: 1fr; gap: .15rem; }
     .lightbox .bar { gap: .55rem; flex-wrap: wrap; }
   }
@@ -166,10 +181,10 @@
 <header class="hero">
   <div class="wrap hero-layout">
     <div>
-      <p class="eyebrow">Product manager &amp; builder · Houston, Texas</p>
+      <p class="eyebrow">Product manager &amp; AI builder · Houston, Texas</p>
       <h1>I like figuring out how things fit together.</h1>
-      <p class="lead">I work across people, data and technology, from helping government teams adopt new software to building AI tools around the way people already work.</p>
-      <p class="intro">I studied economics and psychology and learned some of my best product lessons working in my family's industrial business. I like getting close enough to a problem to see what's actually hard about it.</p>
+      <p class="lead">I work across people, data and technology, from helping government teams adopt new software to building AI products and helping small businesses put AI to work.</p>
+      <p class="intro">I learned some of my best product lessons outside the tech world by talking with my grandparents, spending time with pets, and working in my family's industrial business. I like getting close enough to a problem to see what's actually hard about it.</p>
     </div>
     <nav class="work-index" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected work</h2>
@@ -184,7 +199,11 @@
         </a></li>
         <li><a class="work-link" href="#operating-layer">
           <strong>Working with AI across projects</strong><span class="arrow" aria-hidden="true">↘</span>
-          <small>Turn problems that recur into better ways of building.</small>
+          <small>Make AI collaboration, verification and learning reusable.</small>
+        </a></li>
+        <li><a class="work-link" href="#applied-ai">
+          <strong>AI in everyday work</strong><span class="arrow" aria-hidden="true">↘</span>
+          <small>Help small business owners discover what AI can do for them.</small>
         </a></li>
       </ul>
     </nav>
@@ -200,15 +219,18 @@
   <div class="three">
     <div>
       <h3>SecurityGate.io</h3>
-      <p>First product manager at an industrial cybersecurity startup. Worked closely with the chief product and technology officer on discovery, roadmap and delivery. Partnered with engineering, sales and marketing on launches, and worked directly with enterprise customers on custom platform needs.</p>
+      <p><strong>First product manager</strong> at an industrial cybersecurity startup, working across discovery, strategy, delivery, enterprise customer needs and go-to-market initiatives.</p>
+      <ul class="career-evidence" role="list"><li><strong>10+</strong> products and features</li><li><strong>Seed → Series A</strong> growth stage</li></ul>
     </div>
     <div>
       <h3>Business Rule Solutions</h3>
-      <p>Mapped data flows for a workforce nonprofit, resolved data issues across teams and documented how the systems fit together.</p>
+      <p><strong>Data product management and consulting</strong> for a workforce development nonprofit, connecting user needs, reporting, data quality and the systems behind them.</p>
+      <ul class="career-evidence" role="list"><li><strong>3 teams</strong> data architecture analysis</li></ul>
     </div>
     <div>
       <h3>Booz Allen Hamilton</h3>
-      <p>Helped federal agencies adopt Treasury software through user research, onboarding and training. Made rollout reporting easier to produce.</p>
+      <p><strong>Associate product management work</strong> on a U.S. Treasury financial application, connecting user research, product improvements, onboarding and adoption.</p>
+      <ul class="career-evidence" role="list"><li><strong>30+</strong> user interviews</li><li><strong>5,000+</strong> users reached in a release rollout</li></ul>
     </div>
   </div>
 </section>
@@ -223,7 +245,7 @@
     <div class="two case-body">
       <div>
         <h3>Start with the paperwork</h3>
-        <p>My dad was up late matching supplier bills to delivery tickets, so I read numbers aloud while he marked them off on paper. I wondered how much of that work we could save him. I started with a simple experiment: could ChatGPT read a photo of the paperwork well enough to give us a starting point?</p>
+        <p>My dad was up late matching supplier bills to delivery tickets, so I read numbers aloud while he marked them off on paper. I wondered how much of that work we could save him. I started with a simple experiment: <strong>could ChatGPT read a photo of the paperwork well enough to give us a starting point?</strong></p>
       </div>
       <div>
         <h3>Build the review loop</h3>
@@ -231,7 +253,7 @@
       </div>
     </div>
     <div class="note">
-      <p><strong>What real paperwork revealed.</strong> An early run accounted for all 54 scanned pages and produced 47 draft document records for review. Follow-up checks found ticket numbers the tool had missed. A batch can look complete while still leaving questions for someone to resolve.</p>
+      <p><strong>What real paperwork revealed.</strong> An early run accounted for <strong>all 54 scanned pages</strong> and produced <strong>47 draft document records for review.</strong> Follow-up checks found ticket numbers the tool had missed. A batch can look complete while still leaving questions for someone to resolve.</p>
     </div>
     <div class="three gallery">
       <figure>
@@ -260,9 +282,9 @@
     <div class="two case-body">
       <div>
         <h3>Find the story in your own experience</h3>
-        <p>A career is much richer than a résumé. Different opportunities call for different parts of our experience, and it's surprisingly hard to see how things we've done connect to what other people need. I started with a résumé generator as a way to explore that larger problem.</p>
+        <p><strong>A career is much richer than a résumé.</strong> Different opportunities call for different parts of our experience, and it's surprisingly hard to see how things we've done connect to what other people need. I started with a résumé generator as a way to explore that larger problem.</p>
         <p>Today, ResGen drafts a tailored résumé from career notes and a job posting. It shows which job requirements the notes support, using quotes checked against the original text. I'm exploring how the same material can help people recognize skills they take for granted and see where else those skills might be useful.</p>
-        <p>In one test, a résumé draft credited one job with a result I’d achieved in a different role. A separate AI review flagged the claim, and I checked my original career notes to confirm the mix-up. Even when a number is real, attaching it to the wrong job misrepresents the work. That’s why I want people to be able to trace a claim back to its source before they send a résumé.</p>
+        <p>In one test, a résumé draft credited one job with a result I’d achieved in a different role. A separate AI review flagged the claim, and I checked my original career notes to confirm the mix-up. <strong>Even when a number is real, attaching it to the wrong job misrepresents the work.</strong> That’s why I want people to be able to trace a claim back to its source before they send a résumé.</p>
       </div>
       <figure>
         <a class="shot" href="assets/resgen-form.png"><img src="assets/resgen-form.png" width="860" height="818" alt="ResGen form showing an invented career record and sample job posting" loading="lazy"></a>
@@ -273,26 +295,52 @@
 
   <article class="case" id="operating-layer" aria-labelledby="ecosystem-title">
     <header class="case-header">
-      <p class="eyebrow">AI workflows · In regular personal use</p>
-      <h2 id="ecosystem-title">Make the next project better with what you learn on this one.</h2>
-      <p class="subline">A way to carry decisions, checks and lessons from one AI-assisted project to another.</p>
+      <p class="eyebrow">AI collaboration &amp; workflows · In regular personal use</p>
+      <h2 id="ecosystem-title">What if working with AI got better with every project?</h2>
+      <p class="subline">Exploring how people and AI agents can collaborate, build shared knowledge and learn from experience.</p>
     </header>
     <div class="two case-body">
       <div>
-        <h3>Make the way we work a thing we can improve</h3>
-        <p>When I picked up a project in a new AI session, I often had to explain decisions I'd already made. I started testing what a new assistant actually needed to pick up the work: which decisions to keep, which files to read and which checks to run before calling it done. Those instructions, handoffs and checks are part of what people call an AI harness: the setup around the model that helps it do useful work.</p>
+        <h3>Beyond individual AI conversations</h3>
+        <p>As I began building more projects with AI, I noticed that many of the challenges weren't specific to any one product or model. They involved maintaining context, communicating intent, verifying work and carrying lessons forward.</p>
+        <p>I use <strong>ChatGPT, Codex and Claude Code</strong> to explore ideas, challenge assumptions, build products and independently review results. Across my coding projects, I've developed shared instructions, reusable skills and ways for assistants to recover project knowledge instead of starting from scratch.</p>
       </div>
       <div>
-        <h3>Turn friction into better ways of working</h3>
-        <p>I tried a written handoff, made it a shared practice and automated saving a session record. When one assistant reached its usage limit during work on this portfolio, another picked it up from the issue and project notes. I use cases like that to see which details the next person or assistant actually needs.</p>
+        <h3>Make the way we work something we can improve</h3>
+        <p>While developing Auto_Recon, I compared the application's saved readings with an AI assistant reading the same paperwork directly. The direct reading recovered bill rows the application hadn't saved and helped show where the workflow was losing that information.</p>
+        <p>I use experiences like this to decide what to change, test a better approach and make useful lessons available to other projects. The goal is <strong>getting better at working with AI over time, not just finishing individual tasks faster.</strong> I'm still learning which practices actually make the work better.</p>
       </div>
     </div>
-    <ol class="loop">
-      <li><strong>Notice friction</strong>Context disappeared between sessions.</li>
-      <li><strong>Try a small fix</strong>Close with a written handoff.</li>
-      <li><strong>Make it routine</strong>Share the procedure and automate the log.</li>
-      <li><strong>Improve it in use</strong>When mistakes recur, change the procedure agents actually load.</li>
-    </ol>
+    <figure class="work-loop" aria-labelledby="workflow-caption">
+      <figcaption id="workflow-caption"><strong>A learning loop across projects</strong></figcaption>
+      <ol class="loop" role="list">
+        <li><strong>Discover</strong>Explore the problem, context and possible approaches.</li>
+        <li><strong>Build</strong>Try an idea in practice; give agents clear goals and room to reason.</li>
+        <li><strong>Verify</strong>Check results against evidence, tests and other perspectives.</li>
+        <li><strong>Learn &amp; reuse</strong>Turn recurring friction into improvements future work can use.</li>
+      </ol>
+      <div class="loop-foundation"><strong>Shared foundation · Human judgment + AI collaboration</strong> Project knowledge, decisions, reusable instructions, tools and checks. Each iteration can improve the starting point for the next.</div>
+    </figure>
+    <p class="caption">This is an evolving way of working, not a fully autonomous system. I use session handoffs, independent reviews and recurring-problem logs to put parts of it into practice.</p>
+  </article>
+
+  <article class="case" id="applied-ai" aria-labelledby="applied-ai-title">
+    <header class="case-header">
+      <p class="eyebrow">Applied AI · Small business</p>
+      <h2 id="applied-ai-title">Help people discover what AI can do for them.</h2>
+      <p class="subline">Sometimes a better way of working matters more than a new application.</p>
+    </header>
+    <div class="two case-body">
+      <div>
+        <h3>From a problem to a new capability</h3>
+        <p>I helped my dad use ChatGPT to understand engineering specifications and prepare bid responses. As he found more uses for it, I helped him set up his own account and learn to use it independently. He went on to subscribe to ChatGPT Plus and explore ideas for his business himself.</p>
+      </div>
+      <div>
+        <h3>Meet people where they are</h3>
+        <p>I also helped a Spanish-speaking fabrication shop owner use ChatGPT Voice to ask questions about business paperwork in his own language. I enjoy finding ways to make technology approachable, useful and relevant to someone's actual work.</p>
+      </div>
+    </div>
+    <div class="note"><p><strong>The outcome I care about:</strong> helping people gain capabilities they can keep using, adapting and sharing on their own.</p></div>
   </article>
 </div>
 
@@ -310,29 +358,29 @@
   <h2 id="background-title">Career history</h2>
   <div class="timeline">
     <div>
-      <p class="when">2023–present</p>
-      <div><h3>Independent product projects</h3><p>Building AI products for paperwork review and career applications, and improving the workflows I use to build them.</p></div>
+      <p class="when">Apr 2023–present</p>
+      <div><h3>Independent Product Manager &amp; AI Builder</h3><p>My freelance work covers independent product development, applied AI experimentation, and consulting. I build and test prototypes around real problems, develop reusable ways of collaborating with AI agents, and help small business owners apply existing AI tools to research, bids, quotes and day-to-day operations.</p></div>
     </div>
     <div>
       <p class="when">2022–2023</p>
-      <div><h3>Consultant (contract) · Business Rule Solutions</h3><p>Provided data consulting for a national workforce nonprofit. I traced how records moved between tools and teams, investigated and fixed issues, and documented those flows so the next person could maintain them.</p></div>
+      <div><h3>Data Product Manager (Consultant) · Business Rule Solutions</h3><p>I approached internal data and reporting workflows as products for a national workforce development nonprofit. I worked with technical and nontechnical teams to understand user needs, map data across systems, prioritize and resolve issues, and document processes so others could maintain and build upon them.</p><p>My work included <strong>data architecture, backlog management and data governance</strong>, helping teams work together and improve the quality of information used for decisions.</p><ul class="career-evidence" role="list"><li><strong>~30%</strong> improvement in data quality through shared governance work</li><li><strong>~66%</strong> reduction in new team member onboarding time</li></ul></div>
     </div>
     <div>
       <p class="when">2019–2021</p>
-      <div><h3>Product Manager · SecurityGate.io</h3><p>As the first product manager at an industrial cybersecurity startup, I worked alongside the chief product and technology officer on discovery, roadmap and delivery. I helped launch assessment tools, shaped custom work for major energy companies and worked with sales and marketing on demos and releases.</p></div>
+      <div><h3>Product Manager · SecurityGate.io</h3><p>As the first product manager, I worked closely with the chief product and technology officer and teams across the company as it grew from seed stage to Series A. My work spanned <strong>customer discovery, roadmap, delivery, integrations and go-to-market</strong> initiatives.</p><p>I helped develop configurable cybersecurity assessment tools, automate manual workflows and shape custom platform capabilities for two major energy enterprises. I also partnered with sales, marketing and customer success on demos, launches and adoption.</p><ul class="career-evidence" role="list"><li><strong>57%</strong> reduction in manual process time through automation</li><li><strong>5</strong> integration partnerships</li></ul></div>
     </div>
     <div>
       <p class="when">2018–2019</p>
-      <div><h3>Manager · Family-owned industrial business</h3><p>Worked full-time in my family's industrial business, helping with operations, paperwork, data entry and compliance as well as hands-on work, including operating a street sweeper.</p></div>
+      <div><h3>Manager · Integrity (Family-owned industrial business)</h3><p>I worked full-time across operations, employee cross-training, environmental compliance and administrative workflows at my family's concrete business. I learned different jobs firsthand, including operating a street sweeper, to better understand and support the people doing the work.</p><p>That experience continues to inform how I approach products for small industrial businesses.</p></div>
     </div>
     <div>
       <p class="when">2015–2018</p>
-      <div><h3>Consultant → Senior Consultant · Booz Allen Hamilton</h3><p>I worked in an associate product management capacity on the U.S. Treasury's OTCnet financial application. I interviewed users, onboarded and trained government teams, used adoption data to focus rollout outreach and streamlined reporting.</p></div>
+      <div><h3>Consultant → Senior Consultant · Booz Allen Hamilton</h3><p>I worked in an associate product management capacity on the U.S. Treasury's OTCnet financial application, connecting user needs with product improvements, onboarding and software adoption. I conducted user research, developed product metrics and used adoption data to guide rollout outreach.</p><p>I also co-led training for government users and improved the processes used to track and report product performance.</p><ul class="career-evidence" role="list"><li><strong>$10B+</strong> annual application transaction volume</li><li><strong>4.8/5</strong> training feedback</li><li><strong>~70%</strong> less time on KPI reporting</li></ul></div>
     </div>
   </div>
   <div class="background-extra">
     <div><h3>Education</h3><p>Rice University, B.A. in Mathematical Economic Analysis and Psychology. Udacity Data Analyst Nanodegree.</p></div>
-    <div><h3>Community</h3><p>I co-host Lenny's Newsletter meetups in Houston for people who build products or want to learn more about product work. We aim to meet monthly. I also co-founded <em>How to College: First Gen</em>, a podcast for first-generation students.</p></div>
+    <div><h3>Community</h3><p>I co-host Lenny's Newsletter meetups in Houston for people who build products or want to learn more about product work. I've helped host 13 meetups since February 2025, and we aim to meet monthly. I also co-founded <em>How to College: First Gen</em>, a podcast for first-generation students.</p></div>
   </div>
 </section>
 
